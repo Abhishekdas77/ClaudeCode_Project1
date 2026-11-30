@@ -1,0 +1,11 @@
+# Reference EXPECTATIONS from the problem-statement PDF.
+#
+# These are numbers to COMPARE measured results against. They are not measurements, they are never shown as
+# results, and no KPI is computed from them. The UI draws them only as labelled "reference" overlays next to
+# measured values (CLAUDE.md rule: never hardcode benchmark numbers).
+source: "Problem-statement PDF: expected average end-to-end latency per engine"
+note: "Approximate expectations (~). Latency depends on the machine, the model and the network, so a different measured value is a finding, not an error."
+latency_ms:
+  standard: 450
+  hyde: 1200
+  graph: 850

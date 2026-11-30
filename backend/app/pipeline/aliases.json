@@ -1,0 +1,16 @@
+{
+  "_notice": "Seed registry of well-known authorities/statutes. Extend or replace per corpus.",
+  "entities": [
+    {"name": "Central Board of Direct Taxes", "type": "Authority",
+     "aliases": ["CBDT", "Income Tax Department", "Income Tax Dept", "Income-tax Department", "Tax Authority", "the Board"]},
+    {"name": "Reserve Bank of India", "type": "Authority", "aliases": ["RBI", "the Regulator", "Reserve Bank"]},
+    {"name": "Financial Intelligence Unit", "type": "Authority", "aliases": ["FIU", "Director, FIU", "FIU-IND"]},
+    {"name": "Central GST Authority", "type": "Authority", "aliases": ["CGA", "GST Department"]},
+    {"name": "Income Tax Act (Synthetic Sample Edition)", "type": "Statute/Section", "aliases": ["SITA"]},
+    {"name": "Synthetic KYC Master Direction", "type": "Statute/Section", "aliases": ["SKMD", "KYC Master Direction"]},
+    {"name": "Synthetic Prevention of Money Laundering Act", "type": "Statute/Section", "aliases": ["SPMLA"]},
+    {"name": "Synthetic Companies Act", "type": "Statute/Section", "aliases": ["SCA"]},
+    {"name": "Synthetic Foreign Exchange Management Act", "type": "Statute/Section", "aliases": ["SFEMA"]},
+    {"name": "Synthetic GST Rules, 2025", "type": "Statute/Section", "aliases": ["SGST-R"]}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "notice": "SYNTHETIC SAMPLE – for benchmarking only",
+  "title": "Synthetic tax rate and threshold table",
+  "description": "Machine-readable rate table; every row is invented.",
+  "currency": "INR",
+  "rows": [
+    {
+      "row_id": "RT-01",
+      "description": "TDS on digital services payments to non-residents (original rate)",
+      "rate_percent": 2.0,
+      "threshold_inr": 800000,
+      "effective_from": "2024-04-01",
+      "effective_to": "2026-03-31",
+      "source": "Section 143A"
+    },
+    {
+      "row_id": "RT-02",
+      "description": "TDS on digital services payments to non-residents (revised rate)",
+      "rate_percent": 1.0,
+      "threshold_inr": 800000,
+      "effective_from": "2026-04-01",
+      "effective_to": null,
+      "source": "Circular SYN-CBDT-07/2025"
+    },
+    {
+      "row_id": "RT-03",
+      "description": "Penalty for failure to deduct tax",
+      "rate_percent": 100.0,
+      "basis": "tax not deducted",
+      "source": "Section 270B"
+    },
+    {
+      "row_id": "RT-04",
+      "description": "Penalty for under-reporting of income",
+      "rate_percent": 50.0,
+      "basis": "tax on under-reported income",
+      "source": "Section 270C"
+    },
+    {
+      "row_id": "RT-05",
+      "description": "Penalty for misreporting of income",
+      "rate_percent": 200.0,
+      "basis": "tax on misreported income",
+      "source": "Section 270C"
+    },
+    {
+      "row_id": "RT-06",
+      "description": "Interest on failure to deduct tax",
+      "rate_percent": 1.5,
+      "basis": "per month",
+      "source": "Circular SYN-CBDT-07/2025"
+    },
+    {
+      "row_id": "RT-07",
+      "description": "Safe harbour mark-up for intra-group services",
+      "rate_percent": 5.0,
+      "effective_from": "2022-04-01",
+      "source": "Section 92Q"
+    },
+    {
+      "row_id": "RT-08",
+      "description": "E-invoicing turnover threshold (original)",
+      "threshold_inr": 100000000,
+      "effective_to": "2026-03-31",
+      "source": "Rule 48A"
+    },
+    {
+      "row_id": "RT-09",
+      "description": "E-invoicing turnover threshold (revised)",
+      "threshold_inr": 50000000,
+      "effective_from": "2026-04-01",
+      "source": "Circular SYN-GST-CIRC-03/2025"
+    },
+    {
+      "row_id": "RT-10",
+      "description": "Penalty per invoice without IRN",
+      "penalty_inr": 10000,
+      "basis": "per invoice",
+      "source": "Rule 48B"
+    }
+  ]
+}

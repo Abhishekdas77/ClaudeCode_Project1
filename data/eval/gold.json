@@ -1,0 +1,2155 @@
+{
+  "schema_version": 1,
+  "notice": "SYNTHETIC SAMPLE – for benchmarking only. Gold answers are only valid for the SAMPLE_* files in data/raw/.",
+  "corpus": {
+    "SAMPLE_tax_gst_einvoicing_circular": {
+      "filename": "SAMPLE_tax_gst_einvoicing_circular.pdf",
+      "practice_area": "tax"
+    },
+    "SAMPLE_tax_cbdt_circular_tds": {
+      "filename": "SAMPLE_tax_cbdt_circular_tds.pdf",
+      "practice_area": "tax"
+    },
+    "SAMPLE_tax_sita_extracts": {
+      "filename": "SAMPLE_tax_sita_extracts.docx",
+      "practice_area": "tax"
+    },
+    "SAMPLE_tax_rate_table": {
+      "filename": "SAMPLE_tax_rate_table.json",
+      "practice_area": "tax"
+    },
+    "SAMPLE_grc_kyc_master_direction": {
+      "filename": "SAMPLE_grc_kyc_master_direction.pdf",
+      "practice_area": "grc"
+    },
+    "SAMPLE_grc_spmla_extracts": {
+      "filename": "SAMPLE_grc_spmla_extracts.pdf",
+      "practice_area": "grc"
+    },
+    "SAMPLE_grc_internal_audit_sop": {
+      "filename": "SAMPLE_grc_internal_audit_sop.docx",
+      "practice_area": "grc"
+    },
+    "SAMPLE_grc_third_party_risk_circular": {
+      "filename": "SAMPLE_grc_third_party_risk_circular.pdf",
+      "practice_area": "grc"
+    },
+    "SAMPLE_deal_mock_spa": {
+      "filename": "SAMPLE_deal_mock_spa.pdf",
+      "practice_area": "deal"
+    },
+    "SAMPLE_deal_companies_act_notes": {
+      "filename": "SAMPLE_deal_companies_act_notes.docx",
+      "practice_area": "deal"
+    },
+    "SAMPLE_deal_fema_notes": {
+      "filename": "SAMPLE_deal_fema_notes.pdf",
+      "practice_area": "deal"
+    },
+    "SAMPLE_deal_due_diligence_memo": {
+      "filename": "SAMPLE_deal_due_diligence_memo.docx",
+      "practice_area": "deal"
+    }
+  },
+  "predicate_vocabulary": [
+    "AMENDS",
+    "CLARIFIES",
+    "REFERS_TO",
+    "ADMINISTERED_BY",
+    "IMPOSES_PENALTY",
+    "REQUIRES",
+    "EXEMPTS",
+    "MAPS_TO_CONTROL",
+    "INDEMNIFIES",
+    "TRIGGERS",
+    "LIMITS",
+    "DEFINES",
+    "ISSUES",
+    "SUPERSEDES",
+    "ACQUIRES"
+  ],
+  "entities": {
+    "cbdt": {
+      "name": "Central Board of Direct Taxes",
+      "type": "Authority",
+      "aliases": [
+        "CBDT",
+        "Income Tax Dept",
+        "Income Tax Department",
+        "Tax Authority",
+        "the Board"
+      ]
+    },
+    "cga": {
+      "name": "Central GST Authority",
+      "type": "Authority",
+      "aliases": [
+        "CGA",
+        "GST Department"
+      ]
+    },
+    "rbi": {
+      "name": "Reserve Bank of India",
+      "type": "Authority",
+      "aliases": [
+        "RBI",
+        "the Regulator"
+      ]
+    },
+    "fiu": {
+      "name": "Financial Intelligence Unit",
+      "type": "Authority",
+      "aliases": [
+        "FIU",
+        "Director, FIU"
+      ]
+    },
+    "circ_cbdt_07": {
+      "name": "Circular SYN-CBDT-07/2025",
+      "type": "Circular",
+      "aliases": [
+        "CBDT Circular 07/2025",
+        "the CBDT circular"
+      ]
+    },
+    "circ_cbdt_02_2023": {
+      "name": "Circular SYN-CBDT-02/2023",
+      "type": "Circular",
+      "aliases": []
+    },
+    "circ_gst_03": {
+      "name": "Circular SYN-GST-CIRC-03/2025",
+      "type": "Circular",
+      "aliases": [
+        "GST e-invoicing circular"
+      ]
+    },
+    "circ_rbi_out_02": {
+      "name": "Circular SYN-RBI-OUT-02/2025",
+      "type": "Circular",
+      "aliases": [
+        "RBI outsourcing circular"
+      ]
+    },
+    "sita": {
+      "name": "Income Tax Act (Synthetic Sample Edition)",
+      "type": "Statute",
+      "aliases": [
+        "SITA"
+      ]
+    },
+    "sita_2_1_z": {
+      "name": "SITA Section 2(1)(z)",
+      "type": "Section",
+      "aliases": [
+        "Section 2(1)(z)"
+      ]
+    },
+    "sita_119a": {
+      "name": "SITA Section 119A",
+      "type": "Section",
+      "aliases": [
+        "Section 119A"
+      ]
+    },
+    "sita_143a": {
+      "name": "SITA Section 143A",
+      "type": "Section",
+      "aliases": [
+        "Section 143A",
+        "s.143A"
+      ]
+    },
+    "sita_92q": {
+      "name": "SITA Section 92Q",
+      "type": "Section",
+      "aliases": [
+        "Section 92Q"
+      ]
+    },
+    "sita_270b": {
+      "name": "SITA Section 270B",
+      "type": "Section",
+      "aliases": [
+        "Section 270B"
+      ]
+    },
+    "sgst_r48a": {
+      "name": "SGST-R Rule 48A",
+      "type": "Rule",
+      "aliases": [
+        "Rule 48A",
+        "e-invoicing rule"
+      ]
+    },
+    "sgst_r48b": {
+      "name": "SGST-R Rule 48B",
+      "type": "Rule",
+      "aliases": [
+        "Rule 48B"
+      ]
+    },
+    "form_26qz": {
+      "name": "Form 26QZ",
+      "type": "Concept",
+      "aliases": [
+        "Form 26QZ"
+      ]
+    },
+    "irn": {
+      "name": "Invoice Reference Number",
+      "type": "Concept",
+      "aliases": [
+        "IRN"
+      ]
+    },
+    "skmd": {
+      "name": "Synthetic KYC Master Direction",
+      "type": "Statute",
+      "aliases": [
+        "SKMD",
+        "KYC Master Direction"
+      ]
+    },
+    "skmd_p3": {
+      "name": "SKMD Paragraph 3",
+      "type": "Section",
+      "aliases": [
+        "Paragraph 3"
+      ]
+    },
+    "skmd_p14": {
+      "name": "SKMD Paragraph 14",
+      "type": "Section",
+      "aliases": [
+        "Paragraph 14"
+      ]
+    },
+    "skmd_p18": {
+      "name": "SKMD Paragraph 18",
+      "type": "Section",
+      "aliases": [
+        "Paragraph 18"
+      ]
+    },
+    "skmd_p22": {
+      "name": "SKMD Paragraph 22",
+      "type": "Section",
+      "aliases": [
+        "Paragraph 22"
+      ]
+    },
+    "skmd_p25": {
+      "name": "SKMD Paragraph 25",
+      "type": "Section",
+      "aliases": [
+        "Paragraph 25"
+      ]
+    },
+    "skmd_p27": {
+      "name": "SKMD Paragraph 27",
+      "type": "Section",
+      "aliases": [
+        "Paragraph 27"
+      ]
+    },
+    "spmla": {
+      "name": "Synthetic Prevention of Money Laundering Act",
+      "type": "Statute",
+      "aliases": [
+        "SPMLA"
+      ]
+    },
+    "spmla_s12": {
+      "name": "SPMLA Section 12",
+      "type": "Section",
+      "aliases": [
+        "Section 12"
+      ]
+    },
+    "spmla_s13": {
+      "name": "SPMLA Section 13",
+      "type": "Section",
+      "aliases": [
+        "Section 13"
+      ]
+    },
+    "spmla_s14": {
+      "name": "SPMLA Section 14",
+      "type": "Section",
+      "aliases": [
+        "Section 14"
+      ]
+    },
+    "spmla_s16": {
+      "name": "SPMLA Section 16",
+      "type": "Section",
+      "aliases": [
+        "Section 16"
+      ]
+    },
+    "str_report": {
+      "name": "Suspicious Transaction Report",
+      "type": "Obligation",
+      "aliases": [
+        "STR"
+      ]
+    },
+    "beneficial_owner_id": {
+      "name": "Beneficial owner identification",
+      "type": "Obligation",
+      "aliases": []
+    },
+    "kyc_records": {
+      "name": "KYC records",
+      "type": "Concept",
+      "aliases": []
+    },
+    "reporting_entity": {
+      "name": "Reporting entity",
+      "type": "Organization",
+      "aliases": [
+        "RE",
+        "Regulated Entity"
+      ]
+    },
+    "audit_committee": {
+      "name": "Audit Committee",
+      "type": "Organization",
+      "aliases": []
+    },
+    "sop_ia_07": {
+      "name": "SOP-IA-07",
+      "type": "Control",
+      "aliases": []
+    },
+    "ia_kyc_04": {
+      "name": "Control IA-KYC-04",
+      "type": "Control",
+      "aliases": []
+    },
+    "ia_kyc_06": {
+      "name": "Control IA-KYC-06",
+      "type": "Control",
+      "aliases": []
+    },
+    "spa": {
+      "name": "Mock Share Purchase Agreement",
+      "type": "Contract",
+      "aliases": [
+        "SPA"
+      ]
+    },
+    "spa_1_1": {
+      "name": "SPA Clause 1.1",
+      "type": "Clause",
+      "aliases": []
+    },
+    "spa_2_2": {
+      "name": "SPA Clause 2.2",
+      "type": "Clause",
+      "aliases": []
+    },
+    "spa_9_1": {
+      "name": "SPA Clause 9.1",
+      "type": "Indemnity",
+      "aliases": [
+        "general indemnity"
+      ]
+    },
+    "spa_9_2": {
+      "name": "SPA Clause 9.2",
+      "type": "Indemnity",
+      "aliases": [
+        "tax indemnity"
+      ]
+    },
+    "spa_9_4": {
+      "name": "SPA Clause 9.4",
+      "type": "Threshold",
+      "aliases": [
+        "Basket"
+      ]
+    },
+    "spa_9_5": {
+      "name": "SPA Clause 9.5",
+      "type": "Threshold",
+      "aliases": [
+        "liability cap"
+      ]
+    },
+    "spa_11_1": {
+      "name": "SPA Clause 11.1",
+      "type": "Clause",
+      "aliases": [
+        "conditions precedent"
+      ]
+    },
+    "spa_11_3": {
+      "name": "SPA Clause 11.3",
+      "type": "MAC",
+      "aliases": [
+        "Material Adverse Change"
+      ]
+    },
+    "spa_12_2": {
+      "name": "SPA Clause 12.2",
+      "type": "Clause",
+      "aliases": [
+        "termination right"
+      ]
+    },
+    "sca_62s": {
+      "name": "SCA Section 62S",
+      "type": "Section",
+      "aliases": [
+        "Section 62S"
+      ]
+    },
+    "sfema_7s": {
+      "name": "SFEMA Section 7S",
+      "type": "Section",
+      "aliases": [
+        "Section 7S"
+      ]
+    },
+    "sfema_10s": {
+      "name": "SFEMA Section 10S",
+      "type": "Section",
+      "aliases": [
+        "Section 10S"
+      ]
+    },
+    "remittance_report": {
+      "name": "Foreign inward remittance report",
+      "type": "Obligation",
+      "aliases": []
+    },
+    "zenith": {
+      "name": "Zenith Holdings Private Limited",
+      "type": "Organization",
+      "aliases": [
+        "Zenith",
+        "the Buyer"
+      ]
+    },
+    "orion": {
+      "name": "Orion Components Private Limited",
+      "type": "Organization",
+      "aliases": [
+        "Orion",
+        "the Target"
+      ]
+    },
+    "sellers": {
+      "name": "Sellers (Orion promoters)",
+      "type": "Organization",
+      "aliases": [
+        "the Sellers"
+      ]
+    },
+    "helios_motors": {
+      "name": "Helios Motors",
+      "type": "Organization",
+      "aliases": []
+    }
+  },
+  "surface_links": [
+    {
+      "surface": "Central Board of Direct Taxes",
+      "canonical": "cbdt"
+    },
+    {
+      "surface": "CBDT",
+      "canonical": "cbdt"
+    },
+    {
+      "surface": "Income Tax Dept",
+      "canonical": "cbdt"
+    },
+    {
+      "surface": "Income Tax Department",
+      "canonical": "cbdt"
+    },
+    {
+      "surface": "Tax Authority",
+      "canonical": "cbdt"
+    },
+    {
+      "surface": "the Board",
+      "canonical": "cbdt"
+    },
+    {
+      "surface": "Central GST Authority",
+      "canonical": "cga"
+    },
+    {
+      "surface": "CGA",
+      "canonical": "cga"
+    },
+    {
+      "surface": "GST Department",
+      "canonical": "cga"
+    },
+    {
+      "surface": "Reserve Bank of India",
+      "canonical": "rbi"
+    },
+    {
+      "surface": "RBI",
+      "canonical": "rbi"
+    },
+    {
+      "surface": "the Regulator",
+      "canonical": "rbi"
+    },
+    {
+      "surface": "Financial Intelligence Unit",
+      "canonical": "fiu"
+    },
+    {
+      "surface": "FIU",
+      "canonical": "fiu"
+    },
+    {
+      "surface": "Director, FIU",
+      "canonical": "fiu"
+    },
+    {
+      "surface": "Circular SYN-CBDT-07/2025",
+      "canonical": "circ_cbdt_07"
+    },
+    {
+      "surface": "CBDT Circular 07/2025",
+      "canonical": "circ_cbdt_07"
+    },
+    {
+      "surface": "the CBDT circular",
+      "canonical": "circ_cbdt_07"
+    },
+    {
+      "surface": "Circular SYN-CBDT-02/2023",
+      "canonical": "circ_cbdt_02_2023"
+    },
+    {
+      "surface": "Circular SYN-GST-CIRC-03/2025",
+      "canonical": "circ_gst_03"
+    },
+    {
+      "surface": "GST e-invoicing circular",
+      "canonical": "circ_gst_03"
+    },
+    {
+      "surface": "Circular SYN-RBI-OUT-02/2025",
+      "canonical": "circ_rbi_out_02"
+    },
+    {
+      "surface": "RBI outsourcing circular",
+      "canonical": "circ_rbi_out_02"
+    },
+    {
+      "surface": "Income Tax Act (Synthetic Sample Edition)",
+      "canonical": "sita"
+    },
+    {
+      "surface": "SITA",
+      "canonical": "sita"
+    },
+    {
+      "surface": "SITA Section 2(1)(z)",
+      "canonical": "sita_2_1_z"
+    },
+    {
+      "surface": "Section 2(1)(z)",
+      "canonical": "sita_2_1_z"
+    },
+    {
+      "surface": "SITA Section 119A",
+      "canonical": "sita_119a"
+    },
+    {
+      "surface": "Section 119A",
+      "canonical": "sita_119a"
+    },
+    {
+      "surface": "SITA Section 143A",
+      "canonical": "sita_143a"
+    },
+    {
+      "surface": "Section 143A",
+      "canonical": "sita_143a"
+    },
+    {
+      "surface": "s.143A",
+      "canonical": "sita_143a"
+    },
+    {
+      "surface": "SITA Section 92Q",
+      "canonical": "sita_92q"
+    },
+    {
+      "surface": "Section 92Q",
+      "canonical": "sita_92q"
+    },
+    {
+      "surface": "SITA Section 270B",
+      "canonical": "sita_270b"
+    },
+    {
+      "surface": "Section 270B",
+      "canonical": "sita_270b"
+    },
+    {
+      "surface": "SGST-R Rule 48A",
+      "canonical": "sgst_r48a"
+    },
+    {
+      "surface": "Rule 48A",
+      "canonical": "sgst_r48a"
+    },
+    {
+      "surface": "e-invoicing rule",
+      "canonical": "sgst_r48a"
+    },
+    {
+      "surface": "SGST-R Rule 48B",
+      "canonical": "sgst_r48b"
+    },
+    {
+      "surface": "Rule 48B",
+      "canonical": "sgst_r48b"
+    },
+    {
+      "surface": "Form 26QZ",
+      "canonical": "form_26qz"
+    },
+    {
+      "surface": "Form 26QZ",
+      "canonical": "form_26qz"
+    },
+    {
+      "surface": "Invoice Reference Number",
+      "canonical": "irn"
+    },
+    {
+      "surface": "IRN",
+      "canonical": "irn"
+    },
+    {
+      "surface": "Synthetic KYC Master Direction",
+      "canonical": "skmd"
+    },
+    {
+      "surface": "SKMD",
+      "canonical": "skmd"
+    },
+    {
+      "surface": "KYC Master Direction",
+      "canonical": "skmd"
+    },
+    {
+      "surface": "SKMD Paragraph 3",
+      "canonical": "skmd_p3"
+    },
+    {
+      "surface": "Paragraph 3",
+      "canonical": "skmd_p3"
+    },
+    {
+      "surface": "SKMD Paragraph 14",
+      "canonical": "skmd_p14"
+    },
+    {
+      "surface": "Paragraph 14",
+      "canonical": "skmd_p14"
+    },
+    {
+      "surface": "SKMD Paragraph 18",
+      "canonical": "skmd_p18"
+    },
+    {
+      "surface": "Paragraph 18",
+      "canonical": "skmd_p18"
+    },
+    {
+      "surface": "SKMD Paragraph 22",
+      "canonical": "skmd_p22"
+    },
+    {
+      "surface": "Paragraph 22",
+      "canonical": "skmd_p22"
+    },
+    {
+      "surface": "SKMD Paragraph 25",
+      "canonical": "skmd_p25"
+    },
+    {
+      "surface": "Paragraph 25",
+      "canonical": "skmd_p25"
+    },
+    {
+      "surface": "SKMD Paragraph 27",
+      "canonical": "skmd_p27"
+    },
+    {
+      "surface": "Paragraph 27",
+      "canonical": "skmd_p27"
+    },
+    {
+      "surface": "Synthetic Prevention of Money Laundering Act",
+      "canonical": "spmla"
+    },
+    {
+      "surface": "SPMLA",
+      "canonical": "spmla"
+    },
+    {
+      "surface": "SPMLA Section 12",
+      "canonical": "spmla_s12"
+    },
+    {
+      "surface": "Section 12",
+      "canonical": "spmla_s12"
+    },
+    {
+      "surface": "SPMLA Section 13",
+      "canonical": "spmla_s13"
+    },
+    {
+      "surface": "Section 13",
+      "canonical": "spmla_s13"
+    },
+    {
+      "surface": "SPMLA Section 14",
+      "canonical": "spmla_s14"
+    },
+    {
+      "surface": "Section 14",
+      "canonical": "spmla_s14"
+    },
+    {
+      "surface": "SPMLA Section 16",
+      "canonical": "spmla_s16"
+    },
+    {
+      "surface": "Section 16",
+      "canonical": "spmla_s16"
+    },
+    {
+      "surface": "Suspicious Transaction Report",
+      "canonical": "str_report"
+    },
+    {
+      "surface": "STR",
+      "canonical": "str_report"
+    },
+    {
+      "surface": "Beneficial owner identification",
+      "canonical": "beneficial_owner_id"
+    },
+    {
+      "surface": "KYC records",
+      "canonical": "kyc_records"
+    },
+    {
+      "surface": "Reporting entity",
+      "canonical": "reporting_entity"
+    },
+    {
+      "surface": "RE",
+      "canonical": "reporting_entity"
+    },
+    {
+      "surface": "Regulated Entity",
+      "canonical": "reporting_entity"
+    },
+    {
+      "surface": "Audit Committee",
+      "canonical": "audit_committee"
+    },
+    {
+      "surface": "SOP-IA-07",
+      "canonical": "sop_ia_07"
+    },
+    {
+      "surface": "Control IA-KYC-04",
+      "canonical": "ia_kyc_04"
+    },
+    {
+      "surface": "Control IA-KYC-06",
+      "canonical": "ia_kyc_06"
+    },
+    {
+      "surface": "Mock Share Purchase Agreement",
+      "canonical": "spa"
+    },
+    {
+      "surface": "SPA",
+      "canonical": "spa"
+    },
+    {
+      "surface": "SPA Clause 1.1",
+      "canonical": "spa_1_1"
+    },
+    {
+      "surface": "SPA Clause 2.2",
+      "canonical": "spa_2_2"
+    },
+    {
+      "surface": "SPA Clause 9.1",
+      "canonical": "spa_9_1"
+    },
+    {
+      "surface": "general indemnity",
+      "canonical": "spa_9_1"
+    },
+    {
+      "surface": "SPA Clause 9.2",
+      "canonical": "spa_9_2"
+    },
+    {
+      "surface": "tax indemnity",
+      "canonical": "spa_9_2"
+    },
+    {
+      "surface": "SPA Clause 9.4",
+      "canonical": "spa_9_4"
+    },
+    {
+      "surface": "Basket",
+      "canonical": "spa_9_4"
+    },
+    {
+      "surface": "SPA Clause 9.5",
+      "canonical": "spa_9_5"
+    },
+    {
+      "surface": "liability cap",
+      "canonical": "spa_9_5"
+    },
+    {
+      "surface": "SPA Clause 11.1",
+      "canonical": "spa_11_1"
+    },
+    {
+      "surface": "conditions precedent",
+      "canonical": "spa_11_1"
+    },
+    {
+      "surface": "SPA Clause 11.3",
+      "canonical": "spa_11_3"
+    },
+    {
+      "surface": "Material Adverse Change",
+      "canonical": "spa_11_3"
+    },
+    {
+      "surface": "SPA Clause 12.2",
+      "canonical": "spa_12_2"
+    },
+    {
+      "surface": "termination right",
+      "canonical": "spa_12_2"
+    },
+    {
+      "surface": "SCA Section 62S",
+      "canonical": "sca_62s"
+    },
+    {
+      "surface": "Section 62S",
+      "canonical": "sca_62s"
+    },
+    {
+      "surface": "SFEMA Section 7S",
+      "canonical": "sfema_7s"
+    },
+    {
+      "surface": "Section 7S",
+      "canonical": "sfema_7s"
+    },
+    {
+      "surface": "SFEMA Section 10S",
+      "canonical": "sfema_10s"
+    },
+    {
+      "surface": "Section 10S",
+      "canonical": "sfema_10s"
+    },
+    {
+      "surface": "Foreign inward remittance report",
+      "canonical": "remittance_report"
+    },
+    {
+      "surface": "Zenith Holdings Private Limited",
+      "canonical": "zenith"
+    },
+    {
+      "surface": "Zenith",
+      "canonical": "zenith"
+    },
+    {
+      "surface": "the Buyer",
+      "canonical": "zenith"
+    },
+    {
+      "surface": "Orion Components Private Limited",
+      "canonical": "orion"
+    },
+    {
+      "surface": "Orion",
+      "canonical": "orion"
+    },
+    {
+      "surface": "the Target",
+      "canonical": "orion"
+    },
+    {
+      "surface": "Sellers (Orion promoters)",
+      "canonical": "sellers"
+    },
+    {
+      "surface": "the Sellers",
+      "canonical": "sellers"
+    },
+    {
+      "surface": "Helios Motors",
+      "canonical": "helios_motors"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "TAX-01",
+      "practice_area": "tax",
+      "type": "simple_keyword",
+      "question": "What is the revised e-invoicing turnover threshold under Rule 48A and from when does it apply?",
+      "ground_truth_answer": "INR 5 crore (reduced from INR 10 crore), with effect from 1 April 2026; it is a prospective amendment.",
+      "facts": [
+        {
+          "fact": "Threshold falls from INR 10 crore to INR 5 crore from 1 April 2026 (prospective).",
+          "doc": "SAMPLE_tax_gst_einvoicing_circular",
+          "section": "Para 2",
+          "evidence_quote": "reduced from INR 10 crore to INR 5 crore"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "circ_gst_03",
+          "predicate": "AMENDS",
+          "target": "sgst_r48a"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-02",
+      "practice_area": "tax",
+      "type": "simple_keyword",
+      "question": "What penalty applies under Section 270B for failure to deduct tax under Section 143A?",
+      "ground_truth_answer": "A penalty equal to 100% of the tax not deducted.",
+      "facts": [
+        {
+          "fact": "Section 270B penalty is 100% of tax not deducted.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 270B",
+          "evidence_quote": "penalty equal to 100% of the tax not deducted"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sita_270b",
+          "predicate": "IMPOSES_PENALTY",
+          "target": "sita_143a"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-03",
+      "practice_area": "tax",
+      "type": "simple_keyword",
+      "question": "What is the penalty per non-compliant invoice under Rule 48B?",
+      "ground_truth_answer": "INR 10,000 per non-compliant invoice.",
+      "facts": [
+        {
+          "fact": "Rule 48B penalty is INR 10,000 per non-compliant invoice.",
+          "doc": "SAMPLE_tax_gst_einvoicing_circular",
+          "section": "Para 4",
+          "evidence_quote": "penalty of INR 10,000 per non-compliant invoice"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sgst_r48b",
+          "predicate": "IMPOSES_PENALTY",
+          "target": "sgst_r48a"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-04",
+      "practice_area": "tax",
+      "type": "simple_keyword",
+      "question": "Within how many days of quarter end must Form 26QZ be filed?",
+      "ground_truth_answer": "Within 15 days of the end of each quarter.",
+      "facts": [
+        {
+          "fact": "Form 26QZ is due within 15 days of quarter end.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 6",
+          "evidence_quote": "file Form 26QZ within 15 days of the end of each quarter"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "REQUIRES",
+          "target": "form_26qz"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-05",
+      "practice_area": "tax",
+      "type": "multi_hop",
+      "question": "Which authority issued the circular that reduced the Section 143A TDS rate, and which provision of the Act makes that circular binding on tax officers?",
+      "ground_truth_answer": "The CBDT issued Circular SYN-CBDT-07/2025; it is binding on officers of the Income Tax Department under Section 119A of the SITA.",
+      "facts": [
+        {
+          "fact": "Circular 07/2025 was issued by the CBDT under Section 119A.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 1",
+          "evidence_quote": "issued by the Central Board of Direct Taxes (CBDT)"
+        },
+        {
+          "fact": "Section 119A circulars bind Income Tax Department officers.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 119A",
+          "evidence_quote": "binding on all officers of the Income Tax Department"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "cbdt",
+          "predicate": "ISSUES",
+          "target": "circ_cbdt_07"
+        },
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "AMENDS",
+          "target": "sita_143a"
+        },
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "REFERS_TO",
+          "target": "sita_119a"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-06",
+      "practice_area": "tax",
+      "type": "multi_hop",
+      "question": "A company pays INR 10 lakh to a non-resident cloud vendor on 15 May 2026. What TDS rate applies and what must the vendor invoice carry before the deduction certificate is issued?",
+      "ground_truth_answer": "1% applies (payment is after 1 April 2026 and above the INR 8 lakh threshold); the invoice must carry a valid IRN before the deduction certificate is issued.",
+      "facts": [
+        {
+          "fact": "Section 143A rate is 1% from 1 April 2026.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 2",
+          "evidence_quote": "reduced from 2% to 1% with effect from 1 April 2026"
+        },
+        {
+          "fact": "Section 143A threshold remains INR 8 lakh.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 4",
+          "evidence_quote": "threshold of INR 8 lakh"
+        },
+        {
+          "fact": "Deductors must verify a valid IRN before issuing the deduction certificate.",
+          "doc": "SAMPLE_tax_gst_einvoicing_circular",
+          "section": "Para 6",
+          "evidence_quote": "carries a valid IRN before the deduction certificate is issued"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "AMENDS",
+          "target": "sita_143a"
+        },
+        {
+          "source": "circ_gst_03",
+          "predicate": "REFERS_TO",
+          "target": "sita_143a"
+        },
+        {
+          "source": "sita_143a",
+          "predicate": "REQUIRES",
+          "target": "irn"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-07",
+      "practice_area": "tax",
+      "type": "multi_hop",
+      "question": "If a deductor misses TDS under Section 143A, what penalty and interest apply and how far back can the Tax Authority proceed?",
+      "ground_truth_answer": "Penalty of 100% of tax not deducted under Section 270B, interest at 1.5% per month, and proceedings may start within 6 years of the end of the financial year.",
+      "facts": [
+        {
+          "fact": "Interest of 1.5% per month applies; look-back is 6 years.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 5",
+          "evidence_quote": "interest at 1.5% per month"
+        },
+        {
+          "fact": "Section 270B penalty is 100%.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 270B",
+          "evidence_quote": "penalty equal to 100% of the tax not deducted"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sita_270b",
+          "predicate": "IMPOSES_PENALTY",
+          "target": "sita_143a"
+        },
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "REFERS_TO",
+          "target": "sita_270b"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-08",
+      "practice_area": "tax",
+      "type": "multi_hop",
+      "question": "Which changes in the CBDT circular are prospective and which are retrospective?",
+      "ground_truth_answer": "The Section 143A rate cut (2% to 1%) is prospective from 1 April 2026; the Section 92Q arm's-length clarification is retrospective from 1 April 2022.",
+      "facts": [
+        {
+          "fact": "Section 143A change is prospective.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 2",
+          "evidence_quote": "The amendment is prospective"
+        },
+        {
+          "fact": "Section 92Q clarification is retrospective from 1 April 2022.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 3",
+          "evidence_quote": "This clarification is retrospective and applies from 1 April 2022"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "AMENDS",
+          "target": "sita_143a"
+        },
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "CLARIFIES",
+          "target": "sita_92q"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-09",
+      "practice_area": "tax",
+      "type": "vocab_mismatch",
+      "question": "What did the Income Tax Dept's apex body change about withholding on payments to overseas cloud and software providers?",
+      "ground_truth_answer": "The CBDT circular cut the Section 143A TDS rate on digital-service payments to non-residents from 2% to 1% from 1 April 2026.",
+      "facts": [
+        {
+          "fact": "Rate cut from 2% to 1% from 1 April 2026.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 2",
+          "evidence_quote": "reduced from 2% to 1% with effect from 1 April 2026"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "cbdt",
+          "predicate": "ISSUES",
+          "target": "circ_cbdt_07"
+        },
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "AMENDS",
+          "target": "sita_143a"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-10",
+      "practice_area": "tax",
+      "type": "vocab_mismatch",
+      "question": "Must the Tax Authority's own officers follow a Board circular, and who is the Tax Authority?",
+      "ground_truth_answer": "Yes. Circulars under Section 119A bind officers of the Income Tax Department (not the taxpayer). 'Tax Authority' means the Income Tax Department acting through the CBDT.",
+      "facts": [
+        {
+          "fact": "Circulars bind officers, not taxpayers.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 119A",
+          "evidence_quote": "binding on all officers of the Income Tax Department but not on the taxpayer"
+        },
+        {
+          "fact": "Tax Authority = Income Tax Department acting through the CBDT.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 2(1)(z)",
+          "evidence_quote": "means the Income Tax Department acting through the Central Board of Direct Taxes"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sita_2_1_z",
+          "predicate": "DEFINES",
+          "target": "cbdt"
+        },
+        {
+          "source": "sita_119a",
+          "predicate": "REFERS_TO",
+          "target": "cbdt"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-11",
+      "practice_area": "tax",
+      "type": "vocab_mismatch",
+      "question": "What was the cross-border withholding rate on digital-service payments before the cut, and which earlier instrument carried it?",
+      "ground_truth_answer": "2% (Section 143A as originally enacted, per rate table row RT-01); the CBDT circular supersedes Circular SYN-CBDT-02/2023 to the extent it prescribed the 2% rate.",
+      "facts": [
+        {
+          "fact": "Original rate is 2%.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 143A",
+          "evidence_quote": "at the rate of 2%"
+        },
+        {
+          "fact": "Rate table RT-01 records the original 2% rate.",
+          "doc": "SAMPLE_tax_rate_table",
+          "section": "RT-01",
+          "evidence_quote": "TDS on digital services payments to non-residents (original rate)"
+        },
+        {
+          "fact": "Circular 07/2025 supersedes Circular 02/2023 on the 2% rate.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 7",
+          "evidence_quote": "supersedes Circular No. SYN-CBDT-02/2023"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "SUPERSEDES",
+          "target": "circ_cbdt_02_2023"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "TAX-12",
+      "practice_area": "tax",
+      "type": "vocab_mismatch",
+      "question": "Which relief covers services charged between overseas affiliates at a 5% markup, and since when?",
+      "ground_truth_answer": "Section 92Q safe harbour: intra-group services with mark-up not exceeding 5% are deemed at arm's length, clarified retrospectively from 1 April 2022.",
+      "facts": [
+        {
+          "fact": "5% mark-up deemed arm's length.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 3",
+          "evidence_quote": "mark-up not exceeding 5% are deemed to be at arm's length"
+        },
+        {
+          "fact": "Section 92Q safe harbour.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 92Q",
+          "evidence_quote": "deemed to be at arm's length where the mark-up does not exceed"
+        },
+        {
+          "fact": "Rate table RT-07: 5% from 2022-04-01.",
+          "doc": "SAMPLE_tax_rate_table",
+          "section": "RT-07",
+          "evidence_quote": "Safe harbour mark-up for intra-group services"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "CLARIFIES",
+          "target": "sita_92q"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-01",
+      "practice_area": "grc",
+      "type": "simple_keyword",
+      "question": "Within how many days must a Suspicious Transaction Report be filed with the FIU?",
+      "ground_truth_answer": "Within 7 days of concluding that a transaction is suspicious.",
+      "facts": [
+        {
+          "fact": "STR due within 7 days.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 25",
+          "evidence_quote": "within 7 days of arriving at a conclusion"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "skmd_p25",
+          "predicate": "REQUIRES",
+          "target": "str_report"
+        },
+        {
+          "source": "skmd_p25",
+          "predicate": "REFERS_TO",
+          "target": "fiu"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-02",
+      "practice_area": "grc",
+      "type": "simple_keyword",
+      "question": "What beneficial ownership threshold applies to company customers?",
+      "ground_truth_answer": "A natural person owning or controlling 15% or more of shares or capital.",
+      "facts": [
+        {
+          "fact": "Beneficial owner threshold is 15%.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 18",
+          "evidence_quote": "15% or more of the shares or capital"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "skmd_p18",
+          "predicate": "REQUIRES",
+          "target": "beneficial_owner_id"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-03",
+      "practice_area": "grc",
+      "type": "simple_keyword",
+      "question": "How long must KYC records be retained?",
+      "ground_truth_answer": "For 5 years after the business relationship has ended.",
+      "facts": [
+        {
+          "fact": "Retention is 5 years after relationship end.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 22",
+          "evidence_quote": "for 5 years after the business relationship has ended"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "skmd_p22",
+          "predicate": "REQUIRES",
+          "target": "kyc_records"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-04",
+      "practice_area": "grc",
+      "type": "simple_keyword",
+      "question": "What is the maximum monetary penalty per instance under Paragraph 27 of the SKMD?",
+      "ground_truth_answer": "Up to INR 25 lakh per instance, imposed by the Regulator, in addition to SPMLA penalties.",
+      "facts": [
+        {
+          "fact": "Penalty up to INR 25 lakh per instance.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 27",
+          "evidence_quote": "up to INR 25 lakh per instance"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "skmd_p27",
+          "predicate": "IMPOSES_PENALTY",
+          "target": "skmd"
+        },
+        {
+          "source": "skmd_p27",
+          "predicate": "REFERS_TO",
+          "target": "spmla"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-05",
+      "practice_area": "grc",
+      "type": "multi_hop",
+      "question": "Which internal audit control tests STR timeliness, and what obligation and penalty exposure does it map to?",
+      "ground_truth_answer": "Control IA-KYC-06 maps to SKMD Paragraph 25 (7-day STR filing). A late STR may attract SPMLA Section 13 penalty (INR 10,000 to INR 1 lakh per failure) and RBI action up to INR 25 lakh per instance under SKMD Paragraph 27.",
+      "facts": [
+        {
+          "fact": "IA-KYC-06 maps to SKMD Paragraph 25.",
+          "doc": "SAMPLE_grc_internal_audit_sop",
+          "section": "Section 3.2",
+          "evidence_quote": "filed within 7 days. Maps to SKMD Paragraph 25"
+        },
+        {
+          "fact": "SPMLA s.13 penalty range.",
+          "doc": "SAMPLE_grc_spmla_extracts",
+          "section": "Section 13",
+          "evidence_quote": "not less than INR 10,000 and not more than INR 1 lakh for each failure"
+        },
+        {
+          "fact": "RBI penalty up to INR 25 lakh per instance.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 27",
+          "evidence_quote": "up to INR 25 lakh per instance"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "ia_kyc_06",
+          "predicate": "MAPS_TO_CONTROL",
+          "target": "skmd_p25"
+        },
+        {
+          "source": "spmla_s13",
+          "predicate": "IMPOSES_PENALTY",
+          "target": "spmla_s12"
+        },
+        {
+          "source": "sop_ia_07",
+          "predicate": "REFERS_TO",
+          "target": "spmla_s13"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-06",
+      "practice_area": "grc",
+      "type": "multi_hop",
+      "question": "A PEP was onboarded without senior management approval. How is the exception rated, who is told and by when, and which SKMD paragraph was breached?",
+      "ground_truth_answer": "It is Critical; report to the Audit Committee within 5 business days; breach of SKMD Paragraph 14 (Enhanced Due Diligence).",
+      "facts": [
+        {
+          "fact": "Critical exceptions go to the Audit Committee within 5 business days.",
+          "doc": "SAMPLE_grc_internal_audit_sop",
+          "section": "Section 6",
+          "evidence_quote": "reported to the Audit Committee within 5 business days"
+        },
+        {
+          "fact": "PEPs require senior management approval.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 14",
+          "evidence_quote": "senior management approval before establishing or continuing the relationship"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "ia_kyc_04",
+          "predicate": "MAPS_TO_CONTROL",
+          "target": "skmd_p14"
+        },
+        {
+          "source": "sop_ia_07",
+          "predicate": "REFERS_TO",
+          "target": "audit_committee"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-07",
+      "practice_area": "grc",
+      "type": "multi_hop",
+      "question": "A bank outsources KYC onboarding to a critical vendor that suffers a cyber incident. What are the bank's responsibilities and deadlines?",
+      "ground_truth_answer": "Ultimate KYC responsibility stays with the bank under SKMD Paragraph 3; a cyber incident at a critical provider (one whose failure impairs service for over 24 hours) must be reported to the Regulator within 6 hours.",
+      "facts": [
+        {
+          "fact": "KYC outsourcing does not transfer responsibility.",
+          "doc": "SAMPLE_grc_third_party_risk_circular",
+          "section": "Para 7",
+          "evidence_quote": "ultimate responsibility remains with the RE under Paragraph 3 of the SKMD"
+        },
+        {
+          "fact": "Report cyber incident within 6 hours.",
+          "doc": "SAMPLE_grc_third_party_risk_circular",
+          "section": "Para 6",
+          "evidence_quote": "within 6 hours of becoming aware"
+        },
+        {
+          "fact": "Critical = impairment beyond 24 hours.",
+          "doc": "SAMPLE_grc_third_party_risk_circular",
+          "section": "Para 2",
+          "evidence_quote": "for more than 24 hours"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "circ_rbi_out_02",
+          "predicate": "REFERS_TO",
+          "target": "skmd_p3"
+        },
+        {
+          "source": "rbi",
+          "predicate": "ISSUES",
+          "target": "circ_rbi_out_02"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-08",
+      "practice_area": "grc",
+      "type": "multi_hop",
+      "question": "How many high-risk customer files must be sampled each quarter and which SKMD paragraph does that testing support?",
+      "ground_truth_answer": "10% of high-risk files with a minimum of 25 (SOP Section 5); the testing (IA-KYC-04) supports SKMD Paragraph 14 on Enhanced Due Diligence.",
+      "facts": [
+        {
+          "fact": "Sample 10%, minimum 25.",
+          "doc": "SAMPLE_grc_internal_audit_sop",
+          "section": "Section 5",
+          "evidence_quote": "sample 10% of high-risk customer files each quarter"
+        },
+        {
+          "fact": "IA-KYC-04 maps to SKMD Paragraph 14.",
+          "doc": "SAMPLE_grc_internal_audit_sop",
+          "section": "Section 3.1",
+          "evidence_quote": "Maps to SKMD Paragraph 14"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "ia_kyc_04",
+          "predicate": "MAPS_TO_CONTROL",
+          "target": "skmd_p14"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-09",
+      "practice_area": "grc",
+      "type": "vocab_mismatch",
+      "question": "How often must the Regulator's rules have a lender refresh identity paperwork for its riskiest account holders?",
+      "ground_truth_answer": "At least every 2 years for high-risk customers.",
+      "facts": [
+        {
+          "fact": "High-risk KYC refresh every 2 years.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 8",
+          "evidence_quote": "every 2 years for high-risk customers"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "rbi",
+          "predicate": "ISSUES",
+          "target": "skmd"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-10",
+      "practice_area": "grc",
+      "type": "vocab_mismatch",
+      "question": "What are a lender's duties towards the money-laundering watchdog about suspicious activity, and is there protection for reporting?",
+      "ground_truth_answer": "File an STR with the FIU within 7 days and keep transaction records (SPMLA Section 12); no civil or criminal proceedings lie for good-faith reporting (Section 14).",
+      "facts": [
+        {
+          "fact": "STR within 7 days.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 25",
+          "evidence_quote": "within 7 days of arriving at a conclusion"
+        },
+        {
+          "fact": "Reporting entities keep records and report to FIU.",
+          "doc": "SAMPLE_grc_spmla_extracts",
+          "section": "Section 12",
+          "evidence_quote": "maintain records of transactions"
+        },
+        {
+          "fact": "Good-faith reporting is protected.",
+          "doc": "SAMPLE_grc_spmla_extracts",
+          "section": "Section 14",
+          "evidence_quote": "No civil or criminal proceedings lie"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spmla_s12",
+          "predicate": "REQUIRES",
+          "target": "str_report"
+        },
+        {
+          "source": "spmla_s14",
+          "predicate": "EXEMPTS",
+          "target": "reporting_entity"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-11",
+      "practice_area": "grc",
+      "type": "vocab_mismatch",
+      "question": "What large-cash reporting trigger applies and by when must the report reach the watchdog?",
+      "ground_truth_answer": "Cash transactions exceeding INR 10 lakh in a single month, reported to the FIU by the 15th of the next month.",
+      "facts": [
+        {
+          "fact": "Cash threshold INR 10 lakh per month; report by the 15th.",
+          "doc": "SAMPLE_grc_spmla_extracts",
+          "section": "Section 16",
+          "evidence_quote": "exceeding INR 10 lakh in a single month"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spmla_s16",
+          "predicate": "REFERS_TO",
+          "target": "fiu"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "GRC-12",
+      "practice_area": "grc",
+      "type": "vocab_mismatch",
+      "question": "What heightened scrutiny applies to politically connected individuals, and which audit test checks it?",
+      "ground_truth_answer": "Enhanced Due Diligence including source-of-funds verification and senior management approval (SKMD Paragraph 14), tested by control IA-KYC-04.",
+      "facts": [
+        {
+          "fact": "EDD includes source-of-funds verification.",
+          "doc": "SAMPLE_grc_kyc_master_direction",
+          "section": "Para 14",
+          "evidence_quote": "source-of-funds verification"
+        },
+        {
+          "fact": "IA-KYC-04 tests EDD evidence.",
+          "doc": "SAMPLE_grc_internal_audit_sop",
+          "section": "Section 3.1",
+          "evidence_quote": "Enhanced Due Diligence evidence"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "ia_kyc_04",
+          "predicate": "MAPS_TO_CONTROL",
+          "target": "skmd_p14"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-01",
+      "practice_area": "deal",
+      "type": "simple_keyword",
+      "question": "What is the Purchase Price under the mock SPA and how much is escrowed?",
+      "ground_truth_answer": "INR 480 crore for 100% of the Target; 10% (INR 48 crore) is escrowed for 18 months after Closing.",
+      "facts": [
+        {
+          "fact": "Purchase Price INR 480 crore; INR 48 crore escrow for 18 months.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 2.1",
+          "evidence_quote": "INR 480 crore"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "zenith",
+          "predicate": "ACQUIRES",
+          "target": "orion"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-02",
+      "practice_area": "deal",
+      "type": "simple_keyword",
+      "question": "What is the Basket under the SPA?",
+      "ground_truth_answer": "INR 2 crore; once exceeded, Sellers are liable for the full amount (a tipping basket), and it does not apply to Clause 9.2 claims.",
+      "facts": [
+        {
+          "fact": "Basket is INR 2 crore.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.4",
+          "evidence_quote": "exceed INR 2 crore (the Basket)"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spa_9_4",
+          "predicate": "LIMITS",
+          "target": "spa_9_1"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-03",
+      "practice_area": "deal",
+      "type": "simple_keyword",
+      "question": "What caps the Sellers' liability under the general indemnity?",
+      "ground_truth_answer": "INR 72 crore, being 15% of the Purchase Price.",
+      "facts": [
+        {
+          "fact": "General indemnity cap INR 72 crore (15%).",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.5",
+          "evidence_quote": "shall not exceed INR 72 crore, being 15% of the Purchase Price"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spa_9_5",
+          "predicate": "LIMITS",
+          "target": "spa_9_1"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-04",
+      "practice_area": "deal",
+      "type": "simple_keyword",
+      "question": "What is the long-stop date in the SPA?",
+      "ground_truth_answer": "31 March 2027.",
+      "facts": [
+        {
+          "fact": "Long-stop date is 31 March 2027.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 12.2",
+          "evidence_quote": "The long-stop date is 31 March 2027"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spa_12_2",
+          "predicate": "REFERS_TO",
+          "target": "spa_11_3"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-05",
+      "practice_area": "deal",
+      "type": "multi_hop",
+      "question": "Would a CBDT amendment to Section 143A be a Material Adverse Change, and does the tax indemnity cover it?",
+      "ground_truth_answer": "Only if it raises the Target's annual tax cost by more than INR 5 crore (Clause 11.3). Circular 07/2025 cuts the rate, so it is not a MAC (DD memo F-4). The Clause 9.2 tax indemnity covers failure to deduct under Section 143A as amended by CBDT circulars.",
+      "facts": [
+        {
+          "fact": "Tax-law change is a MAC only above INR 5 crore annual cost.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 11.3",
+          "evidence_quote": "only if it increases the Target's annual tax cost by more than INR 5 crore"
+        },
+        {
+          "fact": "Tax indemnity tracks CBDT amendments.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.2",
+          "evidence_quote": "as that section may be amended by any circular issued by the CBDT"
+        },
+        {
+          "fact": "Circular 07/2025 is not a MAC.",
+          "doc": "SAMPLE_deal_due_diligence_memo",
+          "section": "Finding F-4",
+          "evidence_quote": "is not a Material Adverse Change"
+        },
+        {
+          "fact": "Circular reduces the rate.",
+          "doc": "SAMPLE_tax_cbdt_circular_tds",
+          "section": "Para 2",
+          "evidence_quote": "reduced from 2% to 1%"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spa_9_2",
+          "predicate": "REFERS_TO",
+          "target": "sita_143a"
+        },
+        {
+          "source": "spa_11_3",
+          "predicate": "REFERS_TO",
+          "target": "sita_143a"
+        },
+        {
+          "source": "circ_cbdt_07",
+          "predicate": "AMENDS",
+          "target": "sita_143a"
+        },
+        {
+          "source": "cbdt",
+          "predicate": "ISSUES",
+          "target": "circ_cbdt_07"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-06",
+      "practice_area": "deal",
+      "type": "multi_hop",
+      "question": "Orion's un-deducted TDS exposure is about INR 0.96 crore. Is it recoverable given the Basket and how long can the claim be notified?",
+      "ground_truth_answer": "Yes. It is below the INR 2 crore Basket for Clause 9.1 but recoverable under the Clause 9.2 tax indemnity, to which the Basket does not apply; claims may be notified within 6 years of Closing.",
+      "facts": [
+        {
+          "fact": "Estimated exposure INR 0.96 crore.",
+          "doc": "SAMPLE_deal_due_diligence_memo",
+          "section": "Finding F-1",
+          "evidence_quote": "estimated exposure is approximately INR 0.96 crore"
+        },
+        {
+          "fact": "Recoverable under Clause 9.2.",
+          "doc": "SAMPLE_deal_due_diligence_memo",
+          "section": "Finding F-2",
+          "evidence_quote": "recoverable in full under the Clause 9.2 tax indemnity"
+        },
+        {
+          "fact": "Basket does not apply to Clause 9.2.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.4",
+          "evidence_quote": "The Basket does not apply to claims under Clause 9.2"
+        },
+        {
+          "fact": "Tax indemnity claims within 6 years.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.6",
+          "evidence_quote": "within 6 years after Closing"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sellers",
+          "predicate": "INDEMNIFIES",
+          "target": "zenith"
+        },
+        {
+          "source": "spa_9_4",
+          "predicate": "EXEMPTS",
+          "target": "spa_9_2"
+        },
+        {
+          "source": "spa_9_2",
+          "predicate": "REFERS_TO",
+          "target": "sita_143a"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-07",
+      "practice_area": "deal",
+      "type": "multi_hop",
+      "question": "Which statute and approval govern the INR 96 crore share-based consideration, and what does the SPA make Closing conditional on?",
+      "ground_truth_answer": "A special resolution (at least 75% of votes cast) of Zenith shareholders under Section 62S of the SCA; Clause 11.1 conditions Closing on that approval and on SFEMA Section 7S reporting.",
+      "facts": [
+        {
+          "fact": "INR 96 crore consideration in shares.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 2.2",
+          "evidence_quote": "INR 96 crore"
+        },
+        {
+          "fact": "Section 62S needs a 75% special resolution.",
+          "doc": "SAMPLE_deal_companies_act_notes",
+          "section": "Section 62S",
+          "evidence_quote": "special resolution, which requires approval by at least 75% of votes cast"
+        },
+        {
+          "fact": "Closing conditional on Section 62S approval.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 11.1",
+          "evidence_quote": "approval of the Buyer's shareholders under Section 62S"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spa_2_2",
+          "predicate": "REFERS_TO",
+          "target": "sca_62s"
+        },
+        {
+          "source": "spa_11_1",
+          "predicate": "REQUIRES",
+          "target": "sca_62s"
+        },
+        {
+          "source": "spa_11_1",
+          "predicate": "REQUIRES",
+          "target": "sfema_7s"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-08",
+      "practice_area": "deal",
+      "type": "multi_hop",
+      "question": "What foreign-exchange steps apply to the INR 384 crore cash remitted from Singapore and what KYC applies at the bank?",
+      "ground_truth_answer": "The cash is an inward remittance: report within 30 days of receipt (SFEMA 7S), price at or above fair value (6S), penalty up to 3 times the sum involved for breach (9S); the bank must complete KYC under SKMD Paragraphs 3 and 18 (10S).",
+      "facts": [
+        {
+          "fact": "INR 384 crore is an inward remittance.",
+          "doc": "SAMPLE_deal_fema_notes",
+          "section": "Note F-1",
+          "evidence_quote": "INR 384 crore cash consideration is an inward remittance"
+        },
+        {
+          "fact": "Report within 30 days.",
+          "doc": "SAMPLE_deal_fema_notes",
+          "section": "Section 7S",
+          "evidence_quote": "within 30 days of receipt of funds"
+        },
+        {
+          "fact": "Bank KYC per SKMD Paragraphs 3 and 18.",
+          "doc": "SAMPLE_deal_fema_notes",
+          "section": "Section 10S",
+          "evidence_quote": "Paragraphs 3 and 18 of the SKMD"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sfema_10s",
+          "predicate": "REFERS_TO",
+          "target": "skmd_p3"
+        },
+        {
+          "source": "sfema_10s",
+          "predicate": "REFERS_TO",
+          "target": "skmd_p18"
+        },
+        {
+          "source": "sfema_7s",
+          "predicate": "REQUIRES",
+          "target": "remittance_report"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-09",
+      "practice_area": "deal",
+      "type": "vocab_mismatch",
+      "question": "Under what circumstances can the acquirer walk away before completion?",
+      "ground_truth_answer": "If a Material Adverse Change occurs before Closing (EBITDA down more than 20% over twelve months, loss of a material licence, or a tax-law change adding more than INR 5 crore a year), the Buyer may terminate by written notice.",
+      "facts": [
+        {
+          "fact": "EBITDA fall above 20% is a MAC.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 11.3",
+          "evidence_quote": "by more than 20%"
+        },
+        {
+          "fact": "Buyer may terminate on MAC.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 12.2",
+          "evidence_quote": "the Buyer may terminate this Agreement by written notice"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "spa_11_3",
+          "predicate": "TRIGGERS",
+          "target": "spa_12_2"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-10",
+      "practice_area": "deal",
+      "type": "vocab_mismatch",
+      "question": "What compensation protection do the vendors give for taxes relating to the period before completion, and what are its limits?",
+      "ground_truth_answer": "The Clause 9.2 tax indemnity: capped at 100% of the Purchase Price, no Basket, claims within 6 years of Closing.",
+      "facts": [
+        {
+          "fact": "Tax indemnity covers pre-Closing tax.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.2",
+          "evidence_quote": "pre-Closing tax liability of the Target"
+        },
+        {
+          "fact": "Tax indemnity capped at 100% of Purchase Price.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.5",
+          "evidence_quote": "capped at 100% of the Purchase Price"
+        },
+        {
+          "fact": "Six-year survival.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 9.6",
+          "evidence_quote": "within 6 years after Closing"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sellers",
+          "predicate": "INDEMNIFIES",
+          "target": "zenith"
+        },
+        {
+          "source": "spa_9_5",
+          "predicate": "LIMITS",
+          "target": "spa_9_2"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-11",
+      "practice_area": "deal",
+      "type": "vocab_mismatch",
+      "question": "Who is the 'Tax Authority' referred to in the SPA?",
+      "ground_truth_answer": "The Income Tax Department (acting through the CBDT), per SITA Section 2(1)(z) as incorporated in Clause 1.1.",
+      "facts": [
+        {
+          "fact": "SPA defines Tax Authority as the Income Tax Department.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 1.1",
+          "evidence_quote": "being the Income Tax Department"
+        },
+        {
+          "fact": "Tax Authority acts through the CBDT.",
+          "doc": "SAMPLE_tax_sita_extracts",
+          "section": "Section 2(1)(z)",
+          "evidence_quote": "acting through the Central Board of Direct Taxes"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "sita_2_1_z",
+          "predicate": "DEFINES",
+          "target": "cbdt"
+        },
+        {
+          "source": "spa_1_1",
+          "predicate": "REFERS_TO",
+          "target": "sita_2_1_z"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    },
+    {
+      "qid": "DEAL-12",
+      "practice_area": "deal",
+      "type": "vocab_mismatch",
+      "question": "Which single customer could trigger an earnings-collapse event, and what threshold is relevant?",
+      "ground_truth_answer": "Helios Motors (35% of revenue, with a change-of-control termination right); losing it could cut EBITDA by more than 20%, the MAC threshold in Clause 11.3.",
+      "facts": [
+        {
+          "fact": "Helios Motors is 35% of revenue.",
+          "doc": "SAMPLE_deal_due_diligence_memo",
+          "section": "Finding F-3",
+          "evidence_quote": "contributes 35% of Orion revenue"
+        },
+        {
+          "fact": "MAC EBITDA threshold 20%.",
+          "doc": "SAMPLE_deal_mock_spa",
+          "section": "Clause 11.3",
+          "evidence_quote": "by more than 20%"
+        }
+      ],
+      "gold_triples": [
+        {
+          "source": "helios_motors",
+          "predicate": "TRIGGERS",
+          "target": "spa_11_3"
+        }
+      ],
+      "answerable": true,
+      "status": "approved",
+      "provenance": "synthetic-author"
+    }
+  ]
+}

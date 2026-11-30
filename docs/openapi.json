@@ -1,0 +1,2238 @@
+{
+  "components": {
+    "schemas": {
+      "BenchmarkRequest": {
+        "additionalProperties": false,
+        "description": "POST /benchmark/run body.",
+        "properties": {
+          "concurrency": {
+            "default": 1,
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "engines": {
+            "items": {
+              "enum": [
+                "standard",
+                "hyde",
+                "graph"
+              ],
+              "type": "string"
+            },
+            "title": "Engines",
+            "type": "array"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "stratified sample of N questions (after the filters below)",
+            "title": "Limit"
+          },
+          "practice_areas": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "tax",
+                    "grc",
+                    "deal"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "only questions of these practice areas",
+            "title": "Practice Areas"
+          },
+          "qids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "only these gold question ids",
+            "title": "Qids"
+          },
+          "question_types": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "simple_keyword",
+                    "multi_hop",
+                    "vocab_mismatch"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "only these question types",
+            "title": "Question Types"
+          },
+          "rerank_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "cross_encoder",
+                  "llm",
+                  "none"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerank Mode"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "warmup": {
+            "default": 1,
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Warmup",
+            "type": "integer"
+          }
+        },
+        "title": "BenchmarkRequest",
+        "type": "object"
+      },
+      "Body_ingest_api_ingest_post": {
+        "properties": {
+          "files": {
+            "description": "PDF / DOCX / JSON / CSV",
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          },
+          "practice_area": {
+            "default": "auto",
+            "description": "tax | grc | deal | auto (infer from file name)",
+            "title": "Practice Area",
+            "type": "string"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "title": "Body_ingest_api_ingest_post",
+        "type": "object"
+      },
+      "ChatRequest": {
+        "additionalProperties": false,
+        "description": "POST /chat body.",
+        "properties": {
+          "area_filter": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "tax",
+                    "grc",
+                    "deal"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Filter"
+          },
+          "doc_filter": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Filter"
+          },
+          "enabled_edges": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled Edges"
+          },
+          "enabled_nodes": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled Nodes"
+          },
+          "engine": {
+            "default": "graph",
+            "enum": [
+              "standard",
+              "hyde",
+              "graph",
+              "all"
+            ],
+            "title": "Engine",
+            "type": "string"
+          },
+          "hyperparams": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "partial override of chunk_size.. rrf_alpha",
+            "title": "Hyperparams"
+          },
+          "max_iterations": {
+            "anyOf": [
+              {
+                "maximum": 5.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Iterations"
+          },
+          "practice_area": {
+            "default": "tax",
+            "enum": [
+              "tax",
+              "grc",
+              "deal"
+            ],
+            "title": "Practice Area",
+            "type": "string"
+          },
+          "query": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "rerank_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "cross_encoder",
+                  "llm",
+                  "none"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerank Mode"
+          },
+          "rerank_top_n": {
+            "anyOf": [
+              {
+                "maximum": 20.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerank Top N"
+          },
+          "top_k": {
+            "anyOf": [
+              {
+                "maximum": 50.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top K"
+          },
+          "use_selection": {
+            "default": true,
+            "description": "apply the KG canvas selection set via POST /graph/selection",
+            "title": "Use Selection",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "ChunkDetail": {
+        "description": "GET /chunks/{chunk_id} body: the full source chunk behind a citation.",
+        "properties": {
+          "chunk_id": {
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "doc_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Type"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename"
+          },
+          "ingested_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingested At"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "practice_area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Practice Area"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section"
+          },
+          "sections": {
+            "description": "every section heading that starts inside the chunk",
+            "items": {
+              "type": "string"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "token_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token Count"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "doc_id",
+          "text"
+        ],
+        "title": "ChunkDetail",
+        "type": "object"
+      },
+      "ChunkRef": {
+        "description": "A chunk that evidences an entity or relation (snippet only; full text via GET /chunks/{id}).",
+        "properties": {
+          "chunk_id": {
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "practice_area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Practice Area"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section"
+          },
+          "snippet": {
+            "title": "Snippet",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "doc_id",
+          "snippet"
+        ],
+        "title": "ChunkRef",
+        "type": "object"
+      },
+      "CompareRequest": {
+        "additionalProperties": false,
+        "description": "POST /workflow/compare body: the same question under the CURRENT toggles and with everything switched on.",
+        "properties": {
+          "engine": {
+            "default": "graph",
+            "enum": [
+              "standard",
+              "hyde",
+              "graph"
+            ],
+            "title": "Engine",
+            "type": "string"
+          },
+          "practice_area": {
+            "default": "tax",
+            "enum": [
+              "tax",
+              "grc",
+              "deal"
+            ],
+            "title": "Practice Area",
+            "type": "string"
+          },
+          "qid": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a gold question id: adds recall / entity-relation KPIs",
+            "title": "Qid"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query"
+          },
+          "score": {
+            "default": false,
+            "description": "also score faithfulness with the judge (extra LLM calls)",
+            "title": "Score",
+            "type": "boolean"
+          }
+        },
+        "title": "CompareRequest",
+        "type": "object"
+      },
+      "EdgeDetail": {
+        "description": "GET /graph/edges/{id}.",
+        "properties": {
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ChunkRef"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "evidence_total": {
+            "title": "Evidence Total",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "predicate": {
+            "title": "Predicate",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EntityRef"
+          },
+          "target": {
+            "$ref": "#/components/schemas/EntityRef"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "predicate",
+          "confidence",
+          "evidence",
+          "evidence_total"
+        ],
+        "title": "EdgeDetail",
+        "type": "object"
+      },
+      "EntityRef": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "type"
+        ],
+        "title": "EntityRef",
+        "type": "object"
+      },
+      "GuardrailArea": {
+        "description": "One practice area's guardrail rules, as injected into the system prompt.",
+        "properties": {
+          "id": {
+            "enum": [
+              "tax",
+              "grc",
+              "deal"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "rules"
+        ],
+        "title": "GuardrailArea",
+        "type": "object"
+      },
+      "GuardrailsResponse": {
+        "description": "GET /guardrails body.",
+        "properties": {
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/GuardrailArea"
+            },
+            "title": "Areas",
+            "type": "array"
+          }
+        },
+        "required": [
+          "areas"
+        ],
+        "title": "GuardrailsResponse",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HyperparamsUpdate": {
+        "additionalProperties": false,
+        "description": "PUT /hyperparams body (any subset).",
+        "properties": {
+          "chunk_overlap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Overlap"
+          },
+          "chunk_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Size"
+          },
+          "graph_hops_k": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Graph Hops K"
+          },
+          "hyde_n": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hyde N"
+          },
+          "max_iterations": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Iterations"
+          },
+          "min_evidence_chunks": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Evidence Chunks"
+          },
+          "rerank_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "cross_encoder",
+                  "llm",
+                  "none"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerank Mode"
+          },
+          "rerank_top_n": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerank Top N"
+          },
+          "rrf_alpha": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rrf Alpha"
+          },
+          "top_k": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top K"
+          }
+        },
+        "title": "HyperparamsUpdate",
+        "type": "object"
+      },
+      "NodeDetail": {
+        "description": "GET /graph/nodes/{id}.",
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Aliases",
+            "type": "array"
+          },
+          "degree": {
+            "title": "Degree",
+            "type": "integer"
+          },
+          "doc_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Doc Ids",
+            "type": "array"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ChunkRef"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "evidence_total": {
+            "title": "Evidence Total",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "practice_areas": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Practice Areas",
+            "type": "array"
+          },
+          "relations": {
+            "items": {
+              "$ref": "#/components/schemas/NodeRelation"
+            },
+            "title": "Relations",
+            "type": "array"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "type",
+          "aliases",
+          "degree",
+          "doc_ids",
+          "practice_areas",
+          "relations",
+          "evidence",
+          "evidence_total"
+        ],
+        "title": "NodeDetail",
+        "type": "object"
+      },
+      "NodeRelation": {
+        "description": "One relation of an entity, seen from that entity.",
+        "properties": {
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "direction": {
+            "enum": [
+              "out",
+              "in"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "edge_id": {
+            "title": "Edge Id",
+            "type": "string"
+          },
+          "other": {
+            "$ref": "#/components/schemas/EntityRef"
+          },
+          "predicate": {
+            "title": "Predicate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edge_id",
+          "direction",
+          "predicate",
+          "confidence",
+          "other"
+        ],
+        "title": "NodeRelation",
+        "type": "object"
+      },
+      "SelectionRequest": {
+        "additionalProperties": false,
+        "description": "POST /graph/selection body.",
+        "properties": {
+          "apply_to_retrieval": {
+            "default": true,
+            "title": "Apply To Retrieval",
+            "type": "boolean"
+          },
+          "edge_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20000,
+            "title": "Edge Ids",
+            "type": "array"
+          },
+          "node_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "title": "Node Ids",
+            "type": "array"
+          }
+        },
+        "title": "SelectionRequest",
+        "type": "object"
+      },
+      "ToggleRequest": {
+        "additionalProperties": false,
+        "description": "POST /workflow/toggle body: exactly one of node / edge / reset.",
+        "properties": {
+          "edge": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edge"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "node": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node"
+          },
+          "reset": {
+            "default": false,
+            "title": "Reset",
+            "type": "boolean"
+          }
+        },
+        "title": "ToggleRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "multi-rag-benchmark API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/benchmark/latest": {
+      "get": {
+        "operationId": "latest_api_benchmark_latest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "detail",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Detail",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latest",
+        "tags": [
+          "benchmark"
+        ]
+      }
+    },
+    "/api/benchmark/reference": {
+      "get": {
+        "description": "The PDF's reference expectations (``docs/reference_expectations.yaml``), explicitly tagged: expectations, not results.",
+        "operationId": "reference_api_benchmark_reference_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Reference",
+        "tags": [
+          "benchmark"
+        ]
+      }
+    },
+    "/api/benchmark/results": {
+      "get": {
+        "description": "Saved benchmark runs, newest first (a summary of each; open one with /benchmark/results/{run_id}).",
+        "operationId": "list_results_api_benchmark_results_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Results",
+        "tags": [
+          "benchmark"
+        ]
+      }
+    },
+    "/api/benchmark/results/{run_id}": {
+      "get": {
+        "operationId": "results_api_benchmark_results__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "include per-question answers/claims (large)",
+            "in": "query",
+            "name": "detail",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "include per-question answers/claims (large)",
+              "title": "Detail",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Results",
+        "tags": [
+          "benchmark"
+        ]
+      }
+    },
+    "/api/benchmark/run": {
+      "post": {
+        "description": "Start a background benchmark; follow ``events_url`` (SSE ``progress`` events) or pass ``stream=true``.",
+        "operationId": "run_benchmark_api_benchmark_run_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "stream",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Stream",
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BenchmarkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Benchmark",
+        "tags": [
+          "benchmark"
+        ]
+      }
+    },
+    "/api/benchmark/runs/{run_id}": {
+      "get": {
+        "operationId": "run_status_api_benchmark_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Status",
+        "tags": [
+          "benchmark"
+        ]
+      }
+    },
+    "/api/benchmark/runs/{run_id}/events": {
+      "get": {
+        "operationId": "run_events_api_benchmark_runs__run_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Events",
+        "tags": [
+          "benchmark"
+        ]
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "description": "Run one engine (or all three, concurrently). Answers carry inline ``[Doc \u00b7 p.X \u00b7 \u00a7Y]`` citations\nplus a ``citations`` list with chunk snippets, retrieved chunks and measured timings.",
+        "operationId": "chat_api_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chat",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/api/chat/stream": {
+      "post": {
+        "description": "SSE variant: ``node`` events as each workflow node starts/finishes, then one ``result`` per engine,\nthen ``done`` (or ``error``).",
+        "operationId": "chat_stream_api_chat_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chat Stream",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/api/chunks/{chunk_id}": {
+      "get": {
+        "description": "Full text and provenance of one indexed chunk (what a citation points to).",
+        "operationId": "chunk_api_chunks__chunk_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "chunk_id",
+            "required": true,
+            "schema": {
+              "title": "Chunk Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChunkDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chunk",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/api/documents": {
+      "get": {
+        "operationId": "documents_api_documents_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Documents",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/api/eval/questions": {
+      "get": {
+        "description": "Gold questions available for scored comparisons (empty when the server has no gold set).",
+        "operationId": "gold_questions_api_eval_questions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Gold Questions",
+        "tags": [
+          "workflow"
+        ]
+      }
+    },
+    "/api/graph": {
+      "get": {
+        "description": "Knowledge graph for the 3D canvas: nodes (type, degree, aliases, areas) and typed edges.",
+        "operationId": "get_graph_api_graph_get",
+        "parameters": [
+          {
+            "description": "only entities mentioned in this practice area",
+            "in": "query",
+            "name": "practice_area",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "tax",
+                    "grc",
+                    "deal"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "only entities mentioned in this practice area",
+              "title": "Practice Area"
+            }
+          },
+          {
+            "in": "query",
+            "name": "entity_types",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Entity Types"
+            }
+          },
+          {
+            "in": "query",
+            "name": "predicates",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Predicates"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_confidence",
+            "required": false,
+            "schema": {
+              "default": 0.0,
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Min Confidence",
+              "type": "number"
+            }
+          },
+          {
+            "description": "max nodes (highest degree first)",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 5000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "max nodes (highest degree first)",
+              "title": "Limit"
+            }
+          },
+          {
+            "description": "restrict to the current selection",
+            "in": "query",
+            "name": "selected_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "restrict to the current selection",
+              "title": "Selected Only",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Graph",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/api/graph/edges/{edge_id}": {
+      "get": {
+        "description": "Relation details: endpoints, confidence and the chunks that evidence it.",
+        "operationId": "get_edge_api_graph_edges__edge_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "edge_id",
+            "required": true,
+            "schema": {
+              "title": "Edge Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Edge",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/api/graph/nodes/{node_id}": {
+      "get": {
+        "description": "Entity details: aliases, every relation (capped), and the chunks that mention it.",
+        "operationId": "get_node_api_graph_nodes__node_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "node_id",
+            "required": true,
+            "schema": {
+              "title": "Node Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodeDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Node",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/api/graph/selection": {
+      "get": {
+        "operationId": "get_selection_api_graph_selection_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selection",
+        "tags": [
+          "graph"
+        ]
+      },
+      "post": {
+        "description": "Set the active node/edge filter. Chat runs apply it to entity linking and graph traversal\n(``use_selection`` on the chat request, ``apply_to_retrieval`` here). Empty lists clear it.",
+        "operationId": "set_selection_api_graph_selection_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Selection",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/api/guardrails": {
+      "get": {
+        "description": "Practice-area guardrail rules exactly as injected into the system prompt (single source: ``app.prompts``).",
+        "operationId": "get_guardrails_api_guardrails_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuardrailsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Guardrails",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/hyperparams": {
+      "get": {
+        "description": "Current defaults (chunk_size, chunk_overlap, hyde_n, graph_hops_k, rrf_alpha + retrieval knobs).",
+        "operationId": "get_hyperparams_api_hyperparams_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Hyperparams",
+        "tags": [
+          "config"
+        ]
+      },
+      "put": {
+        "description": "Partial update. Changing chunk_size/chunk_overlap flags ``reindex_required`` (existing chunks are not rewritten).",
+        "operationId": "put_hyperparams_api_hyperparams_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HyperparamsUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Hyperparams",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/ingest": {
+      "post": {
+        "description": "Upload documents and start ingestion. Returns a job (poll or follow ``events_url``), or SSE if ``stream=true``.",
+        "operationId": "ingest_api_ingest_post",
+        "parameters": [
+          {
+            "description": "true: respond with an SSE stream of the 6 pipeline steps",
+            "in": "query",
+            "name": "stream",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "true: respond with an SSE stream of the 6 pipeline steps",
+              "title": "Stream",
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_ingest_api_ingest_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ingest",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/api/ingest/jobs/{job_id}": {
+      "get": {
+        "operationId": "job_status_api_ingest_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Status",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/api/ingest/jobs/{job_id}/events": {
+      "get": {
+        "description": "SSE: ``step`` events (steps 1-6), then ``done`` (stats) or ``error``.",
+        "operationId": "job_events_api_ingest_jobs__job_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Events",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/api/kpis": {
+      "get": {
+        "description": "Per engine: latency (mean/p50/p95 + breakdown) and citation validity measured from chat runs.\nRecall / faithfulness / entity-relation accuracy come only from the latest benchmark run (``null`` if none)\n- they cannot be measured on ad-hoc questions without gold answers. Nothing is defaulted or hardcoded.",
+        "operationId": "kpis_api_kpis_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "engine",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(standard|hyde|graph)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Engine"
+            }
+          },
+          {
+            "in": "query",
+            "name": "practice_area",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(tax|grc|deal)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Practice Area"
+            }
+          },
+          {
+            "description": "most recent chat runs to aggregate",
+            "in": "query",
+            "name": "last",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "description": "most recent chat runs to aggregate",
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Last",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "points in each trend series",
+            "in": "query",
+            "name": "n",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "description": "points in each trend series",
+              "maximum": 200,
+              "minimum": 1,
+              "title": "N",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Kpis",
+        "tags": [
+          "telemetry"
+        ]
+      }
+    },
+    "/api/reindex": {
+      "post": {
+        "description": "Rebuild the WHOLE index from the original files with the current chunk settings; SSE of the 6 pipeline steps.\n\nNothing is touched unless every original file still exists. Entities/relations are re-extracted from scratch\n(no stale graph nodes), each document keeps its practice-area tag. Events: ``step`` x6, then ``done`` or ``error``.",
+        "operationId": "reindex_api_reindex_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Reindex",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/workflow": {
+      "get": {
+        "description": "DAG definition (nodes, edges, which are toggleable, current enabled flags) per engine.",
+        "operationId": "get_workflow_api_workflow_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "engine",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(standard|hyde|graph)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Engine"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Workflow",
+        "tags": [
+          "workflow"
+        ]
+      }
+    },
+    "/api/workflow/compare": {
+      "post": {
+        "description": "SSE: run one question with the CURRENT toggles and then with every node/edge on.\n\nEvents: ``phase`` (which configuration is starting, with what is disabled), ``node`` (live node events tagged with\nthe phase), ``result`` (answer, context chunks, timings and KPIs of that phase), then ``done`` or ``error``.\nA gold question (``qid``) adds recall and entity-relation KPIs; ``score`` adds faithfulness (extra LLM calls).\nThe runs are sequential so their timings are comparable. Ablation runs are not added to the chat KPI history.",
+        "operationId": "compare_api_workflow_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare",
+        "tags": [
+          "workflow"
+        ]
+      }
+    },
+    "/api/workflow/toggle": {
+      "post": {
+        "description": "Enable/disable a node (passthrough when off) or a toggleable edge (data stops flowing).\nApplies to every following chat/benchmark call; a chat request can still override per call.",
+        "operationId": "toggle_api_workflow_toggle_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToggleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Toggle",
+        "tags": [
+          "workflow"
+        ]
+      }
+    }
+  }
+}
