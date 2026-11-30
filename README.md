@@ -15,11 +15,6 @@ cd ../frontend && npm install && npm run dev
 scripts/e2e.sh                    # end-to-end check (offline LLM, no credits)
 ```
 
-### LLM configuration (`.env`)
-`LLM_PROVIDER` selects the client, not the model vendor:
-- `anthropic`: native Anthropic API. Set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL`.
-- `openai`: any OpenAI-compatible endpoint. For Claude through OpenRouter set `OPENAI_BASE_URL=https://openrouter.ai/api/v1`, `OPENAI_API_KEY` to your OpenRouter key and `OPENAI_MODEL` to e.g. `anthropic/claude-sonnet-5.5`. Despite the `OPENAI_` prefix, the model is then Claude.
-
 Never commit `.env`.
 
 ## Layout
